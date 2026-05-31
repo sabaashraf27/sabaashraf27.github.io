@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saba Ashraf — AI/ML Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #38bdf8;
+    --accent-dim: #0ea5e9;
+    --accent-glow: rgba(56,189,248,0.15);
+    --bg: #080c14;
+    --bg2: #0d1220;
+    --bg3: #111827;
+    --bg4: #1a2235;
+    --border: rgba(56,189,248,0.12);
+    --border2: rgba(255,255,255,0.06);
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --radius: 12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56,189,248,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text2);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 1px solid rgba(56,189,248,0.3);
+    border-radius: 100px;
+    padding: 6px 14px;
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .hero-name {
+    font-family: var(--mono);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #f0f4f8 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: 1.25rem;
+    color: var(--text2);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    font-family: var(--mono);
+  }
+
+  .hero-title span { color: var(--accent); }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+
+  .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.75rem;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--sans);
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #080c14;
+  }
+
+  .btn-primary:hover {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(56,189,248,0.35);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-glow);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border2);
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text3);
+    letter-spacing: 0.05em;
+  }
+
+  /* SECTION HEADINGS */
+  .section-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .section-sub {
+    color: var(--text2);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--text2);
+    margin-bottom: 1.25rem;
+    line-height: 1.9;
+  }
+
+  .about-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .about-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border2);
+    font-size: 14px;
+  }
+
+  .about-item:last-child { border-bottom: none; }
+
+  .about-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .about-item-label { color: var(--text3); width: 90px; flex-shrink: 0; font-size: 12px; font-family: var(--mono); }
+  .about-item-val { color: var(--text); font-weight: 500; }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent-glow), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(56,189,248,0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(56,189,248,0.1);
+  }
+
+  .skill-card:hover::after { opacity: 1; }
+
+  .skill-cat {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    position: relative; z-index: 1;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .skill-card:hover .tag {
+    background: rgba(56,189,248,0.08);
+    border-color: rgba(56,189,248,0.2);
+    color: var(--text);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-card:hover {
+    border-color: rgba(56,189,248,0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(56,189,248,0.06);
+  }
+
+  .project-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .project-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(56,189,248,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .project-link {
+    color: var(--text3);
+    text-decoration: none;
+    font-size: 12px;
+    font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+  }
+
+  .project-link:hover { color: var(--accent); }
+
+  .project-name {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.2px;
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+    flex: 1;
+  }
+
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+  .project-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(56,189,248,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.18);
+    font-weight: 500;
+    font-family: var(--mono);
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .exp-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+
+  .exp-card:hover::before { transform: scaleY(1); }
+
+  .exp-card:hover {
+    border-color: rgba(56,189,248,0.25);
+    transform: translateX(4px);
+  }
+
+  .exp-role {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.75;
+  }
+
+  .exp-period {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text3);
+    white-space: nowrap;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* CERTIFICATIONS */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .cert-card {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s;
+  }
+
+  .cert-card:hover {
+    border-color: rgba(56,189,248,0.3);
+    background: var(--bg2);
+  }
+
+  .cert-icon {
+    font-size: 22px;
+    width: 38px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .cert-org {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.5rem;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.25s;
+  }
+
+  .contact-link:hover {
+    border-color: rgba(56,189,248,0.35);
+    background: var(--accent-glow);
+    color: var(--accent);
+    transform: translateX(5px);
+  }
+
+  .contact-ico {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(56,189,248,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-right h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .contact-right p {
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border2);
+    padding: 2rem;
+    text-align: center;
+    color: var(--text3);
+    font-size: 13px;
+    font-family: var(--mono);
+  }
+
+  footer span { color: var(--accent); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .exp-card { grid-template-columns: 1fr; }
+    .btn-group { flex-direction: column; }
+    .btn { justify-content: center; }
+  }
+
+  /* FADE-IN ANIMATION */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in { animation: fadeUp 0.6s ease both; }
+  .fade-in-1 { animation-delay: 0.1s; }
+  .fade-in-2 { animation-delay: 0.25s; }
+  .fade-in-3 { animation-delay: 0.4s; }
+  .fade-in-4 { animation-delay: 0.55s; }
+  .fade-in-5 { animation-delay: 0.7s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">saba.ashraf</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge fade-in fade-in-1">Available for Internships &amp; Freelance</div>
+  <h1 class="hero-name fade-in fade-in-2">Saba<br/>Ashraf</h1>
+  <p class="hero-title fade-in fade-in-3">AI / ML Engineer &amp; <span>Data Scientist</span></p>
+  <p class="hero-desc fade-in fade-in-4">
+    Building intelligent systems with Python, Machine Learning, and Data Science. Passionate about turning raw data into actionable insights and deploying AI solutions that make a real impact.
+  </p>
+  <div class="btn-group fade-in fade-in-5">
+    <a href="#projects" class="btn btn-primary">View Projects →</a>
+    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+    <a href="https://github.com/sabaashraf27" class="btn btn-secondary" target="_blank">GitHub ↗</a>
+  </div>
+  <div class="hero-stats fade-in fade-in-5">
+    <div>
+      <span class="stat-num">4+</span>
+      <span class="stat-label">AI/ML Projects</span>
+    </div>
+    <div>
+      <span class="stat-num">1+</span>
+      <span class="stat-label">Years Experience</span>
+    </div>
+    <div>
+      <span class="stat-num">2</span>
+      <span class="stat-label">Certifications</span>
+    </div>
+    <div>
+      <span class="stat-num">5+</span>
+      <span class="stat-label">ML Algorithms</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 / About</div>
+  <h2 class="section-title">A little about me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm an enthusiastic Computer Science learner currently pursuing my Bachelors in Business and Information Technology at Punjab University, Lahore. My focus lies at the intersection of AI, Machine Learning, and Data Science.</p>
+      <p>With hands-on experience in Python, NLP, and ML model development, I've built projects ranging from automated content generation tools to heart disease prediction systems using real clinical data.</p>
+      <p>I've worked professionally as an AI Prompt Engineer and Data Entry Operator, bringing both technical depth and practical project experience to the table.</p>
+      <a href="mailto:sabaashraf2707@gmail.com" class="btn btn-primary" style="margin-top:0.5rem; display:inline-flex;">Contact Me →</a>
+    </div>
+    <div class="about-card">
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">Name</span>
+        <span class="about-item-val">Saba Ashraf</span>
+      </div>
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">Location</span>
+        <span class="about-item-val">Lahore, Pakistan</span>
+      </div>
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">Degree</span>
+        <span class="about-item-val">B.S. BBIT (2023–2027)</span>
+      </div>
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">University</span>
+        <span class="about-item-val">Punjab University</span>
+      </div>
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">Focus</span>
+        <span class="about-item-val">AI / ML / Data Science</span>
+      </div>
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">Status</span>
+        <span class="about-item-val" style="color:var(--accent)">Open to Opportunities</span>
+      </div>
+      <div class="about-item">
+        <div class="about-dot"></div>
+        <span class="about-item-label">Email</span>
+        <span class="about-item-val" style="font-size:13px">sabaashraf2707@gmail.com</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 / Skills</div>
+  <h2 class="section-title">Technical Arsenal</h2>
+  <p class="section-sub">A comprehensive set of tools and technologies I use to build AI/ML solutions.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Numpy</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">LLM</span>
+        <span class="tag">RAG</span>
+        <span class="tag">C / C++</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        
+
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Machine Learning</div>
+      <div class="skill-tags">
+        <span class="tag">Linear Regression</span>
+        <span class="tag">Logistic Regression</span>
+        <span class="tag">Decision Trees</span>
+        <span class="tag">Random Forests</span>
+        <span class="tag">K-Means</span>
+        <span class="tag">PCA</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Python Libraries</div>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">Matplotlib</span>
+        <span class="tag">Seaborn</span>
+        <span class="tag">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Data Analysis</div>
+      <div class="skill-tags">
+        <span class="tag">EDA</span>
+        <span class="tag">Data Cleaning</span>
+        <span class="tag">Visualization</span>
+        <span class="tag">Correlation Analysis</span>
+        <span class="tag">Excel Pivot Tables</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">AI &amp; NLP</div>
+      <div class="skill-tags">
+        <span class="tag">Prompt Engineering</span>
+        <span class="tag">Google AI Studio</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Gen-AI</span>
+        <span class="tag">Content Generation</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Tools &amp; Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">Jupyter Notebook</span>
+        <span class="tag">Git / GitHub</span>
+        <span class="tag">PyCharm</span>
+        <span class="tag">Cursor</span>
+        <span class="tag">Notion</span>
+        <span class="tag">Google Workspace</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">03 / Projects</div>
+  <h2 class="section-title">Featured Work</h2>
+  <p class="section-sub">AI and ML projects built from scratch — from data cleaning to model deployment.</p>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🤖</div>
+        <a href="https://github.com/sabaashraf27/Ai-data-explorer" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="project-name">AI Data Explorer</div>
+      <div class="project-desc">Automated content generation tool using Google AI Studio and Python. Focused on NLP and prompt engineering to ensure high-quality, consistent outputs at scale.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">Google AI Studio</span>
+        <span class="project-tag">Prompt Eng.</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🫀</div>
+        <a href="https://github.com/sabaashraf27/Heart-Disease-Prediction-using-Machine-Learning-Deep-Learning" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="project-name">Heart Disease Prediction</div>
+      <div class="project-desc">ML model predicting cardiac conditions using patient attributes like gender, age, cholesterol levels. Includes full data preprocessing, train/test splitting, and performance evaluation pipeline.</div>
+      <div class="project-tags">
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">ML</span>
+        <span class="project-tag">Healthcare AI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">🧹</div>
+        <a href="https://github.com/sabaashraf27" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="project-name">Data Cleaning & Auto-Summation Tool</div>
+      <div class="project-desc">A robust Python script that processes, cleans, and auto-summarizes large text datasets. Leverages NLP techniques to extract key information from raw, unstructured data sources.</div>
+      <div class="project-tags">
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Pandas</span>
+        <span class="project-tag">NLP</span>
+        <span class="project-tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📝</div>
+        <a href="https://github.com/sabaashraf27" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="project-name">Prompt Template System</div>
+      <div class="project-desc">Designed and engineered a library of reusable, modular prompt templates to streamline AI content creation workflows across multiple industry verticals and use cases.</div>
+      <div class="project-tags">
+        <span class="project-tag">Prompt Eng.</span>
+        <span class="project-tag">Gen-AI</span>
+        <span class="project-tag">LLMs</span>
+        <span class="project-tag">Automation</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon">📈</div>
+        <a href="https://github.com/sabaashraf27" class="project-link" target="_blank">GitHub ↗</a>
+      </div>
+      <div class="project-name">Linear Regression Model</div>
+      <div class="project-desc">Built a complete linear regression pipeline to analyze dataset trends. Covers data preprocessing, feature engineering, model training, and evaluation with visual performance metrics.</div>
+      <div class="project-tags">
+        <span class="project-tag">Scikit-learn</span>
+        <span class="project-tag">NumPy</span>
+        <span class="project-tag">Matplotlib</span>
+        <span class="project-tag">Statistics</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">04 / Experience</div>
+  <h2 class="section-title">Work History</h2>
+  <p class="section-sub">Professional roles that shaped my technical and creative skillset.</p>
+  <div class="exp-list">
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">AI Engineer</div>
+        <div class="exp-company">DiscreetSoft — Intern</div>
+        <div class="exp-desc">Designing nd mnaging AI solutions for real world business challenges usin Python and Automation.</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+        <span class="exp-period">Onsite</span>
+      </div>
+    </div>
+  </div>
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">AI Prompt Engineer</div>
+        <div class="exp-company">Acme Productions</div>
+        <div class="exp-desc">Worked on Generative AI projects spanning image synthesis, AI voiceovers, and video generation pipelines. Managed IT-related operations and collaborated on creative Gen-AI workflows for production use cases.</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+        <span class="exp-period">Onsite</span>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Data Entry Operator</div>
+        <div class="exp-company">ProbNtech — Remote</div>
+        <div class="exp-desc">Assisted in the development of visual content for data handling and file creation. Worked remotely managing structured datasets and supporting the team with systematic data workflows.</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+        <span class="exp-period">Remote</span>
+      </div>
+    </div>
+  </div>
+    
+
+  <div class="section-label" style="margin-top:3rem">Certifications</div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div>
+        <div class="cert-name">IEEE Prompt Engineering Module</div>
+        <div class="cert-org">Softronix</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">Full Stack AI Development</div>
+        <div class="cert-org">Udemy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">05 / Contact</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <div class="contact-grid">
+    <div class="contact-links">
+      <a href="mailto:sabaashraf2707@gmail.com" class="contact-link">
+        <div class="contact-ico">✉️</div>
+        <div>
+          <div style="font-size:11px; color:var(--text3); font-family:var(--mono); margin-bottom:2px">Email</div>
+          sabaashraf2707@gmail.com
+        </div>
+      </a>
+      <a href="https://github.com/sabaashraf27" target="_blank" class="contact-link">
+        <div class="contact-ico">🐙</div>
+        <div>
+          <div style="font-size:11px; color:var(--text3); font-family:var(--mono); margin-bottom:2px">GitHub</div>
+          github.com/sabaashraf27
+        </div>
+      </a>
+      <a href="http://www.linkedin.com/in/saba-ashraf-a29a55334" target="_blank" class="contact-link">
+        <div class="contact-ico">💼</div>
+        <div>
+          <div style="font-size:11px; color:var(--text3); font-family:var(--mono); margin-bottom:2px">LinkedIn</div>
+          saba-ashraf-a29a55334
+        </div>
+      </a>
+      <a href="tel:03134576557" class="contact-link">
+        <div class="contact-ico">📱</div>
+        <div>
+          <div style="font-size:11px; color:var(--text3); font-family:var(--mono); margin-bottom:2px">Phone</div>
+          +92 313 457 6557
+        </div>
+      </a>
+    </div>
+    <div class="contact-right">
+      <h3>Open to internships,<br/>freelance & full-time roles.</h3>
+      <p>Whether you're building something in AI, working with data, or need help with ML pipelines — I'd love to hear about it. Currently based in Lahore, Pakistan and available for remote opportunities worldwide.</p>
+      <a href="mailto:sabaashraf2707@gmail.com" class="btn btn-primary">Say Hello →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Designed &amp; built by <span>Saba Ashraf</span> · 2025 · Lahore, Pakistan
+</footer>
+
+</body>
+</html>
